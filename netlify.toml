@@ -1,0 +1,13 @@
+[build]
+  command = "unzip -o -q site.zip -d dist || python3 -c \"import zipfile;zipfile.ZipFile('site.zip').extractall('dist')\""
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/gift"
+  to = "/.netlify/functions/gift"
+  status = 200
+  force = true

@@ -1,0 +1,9 @@
+{
+  "name": "aurora-noel-gift",
+  "private": true,
+  "version": "1.0.0",
+  "description": "极光圣诞 · 手势交互 3D 圣诞树（含分享接口）",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
