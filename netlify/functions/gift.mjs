@@ -1,5 +1,5 @@
-// Netlify Function: /api/gift
-// 分享接口：祝福语 + 相册照片（webp dataURL，随 JSON 存储）、可选自定义音乐。
+// Netlify Function: 分享接口（通过 /api/gift 重写进入）
+// 祝福语 + 相册照片（webp dataURL，随 JSON 存储）、可选自定义音乐。
 // 数据存 Netlify Blobs，链接 30 天有效。
 import { getStore } from '@netlify/blobs';
 
@@ -28,7 +28,6 @@ export default async (req) => {
   const s = store();
 
   try {
-    // 创建分享
     if (req.method === 'POST' && !id) {
       const raw = await req.text();
       let payload;
@@ -57,7 +56,6 @@ export default async (req) => {
       return json(200, { id: key });
     }
 
-    // 上传自定义音乐
     if (req.method === 'PUT' && id) {
       const meta = await s.get(id, { type: 'json' });
       if (!meta) return json(404, { error: 'not-found' });
@@ -69,7 +67,6 @@ export default async (req) => {
       return json(200, { ok: true });
     }
 
-    // 读取分享
     if (req.method === 'GET' && id) {
       const meta = await s.get(id, { type: 'json' });
       if (!meta) return json(404, { error: 'not-found' });
@@ -94,5 +91,3 @@ export default async (req) => {
     return json(500, { error: String((err && err.message) || err) });
   }
 };
-
-export const config = { path: '/api/gift' };
