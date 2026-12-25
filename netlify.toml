@@ -1,5 +1,5 @@
 [build]
-  command = "unzip -o -q site.zip -d dist || python3 -c \"import zipfile;zipfile.ZipFile('site.zip').extractall('dist')\""
+  command = "bash build.sh"
   publish = "dist"
   functions = "netlify/functions"
 
