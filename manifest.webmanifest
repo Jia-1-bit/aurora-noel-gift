@@ -1,0 +1,18 @@
+{
+  "name": "极光圣诞",
+  "short_name": "极光圣诞",
+  "description": "在极光下点亮你的圣诞树，把祝福和照片送给朋友。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06111c",
+  "theme_color": "#06111c",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icons/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
